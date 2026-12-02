@@ -5,10 +5,10 @@ import { useParams, Link } from 'react-router-dom';
 import data from '../section/parfumes.json';
 
 function BrandPages() {
-    // 1. Получаем имя бренда из адресной строки (например, 'gucci' или 'dior')
+    //Получить имя бренда из адресной строки
     const { brandName } = useParams();
-    
-    // 2. Стейт для хранения текста, который пользователь вводит в поиск
+
+    //Состояние для хранения текста, который пользователь вводит в поиск
     const [searchQuery, setSearchQuery] = useState('');
 
     // Получаем весь массив духов из JSON
@@ -17,8 +17,8 @@ function BrandPages() {
     // 3. ФИЛЬТРАЦИЯ: Оставляем только духи этого бренда И соответствующие поиску
     const filteredParfumes = allParfumes.filter((item) => {
         // Проверяем, совпадает ли бренд (приводим к нижнему регистру, чтобы не было ошибок из-за пробелов)
-        const matchesBrand = item.brand.toLowerCase().replace(' ', '-') === brandName.toLowerCase();
-        
+        const matchesBrand = item.brand.toLowerCase().replace(/\s+/g, '-') === brandName.toLowerCase();
+
         // Проверяем, есть ли поисковый запрос в названии аромата
         const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
 
@@ -28,7 +28,7 @@ function BrandPages() {
     return (
         <div className="brand-page">
             <div className="wrap">
-                
+
                 {/* Кнопка возврата на главную */}
                 <div className="back-link-container">
                     <Link to="/" className="back-link">← Назад на главную</Link>
@@ -39,9 +39,9 @@ function BrandPages() {
 
                 {/* СТРОКА ПОИСКА */}
                 <div className="search-container">
-                    <input 
-                        type="text" 
-                        placeholder="Поиск по названию аромата..." 
+                    <input
+                        type="text"
+                        placeholder="Поиск по названию аромата..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="brand-search-input"
@@ -56,6 +56,12 @@ function BrandPages() {
                     <div className="products-grid">
                         {filteredParfumes.map((item, index) => (
                             <div key={index} className="product-card">
+                                <Link
+                                    to={`/product/${item.name.toLowerCase().replace(/[\s/]+/g, '-')}`}
+                                    state={{ product: item }}
+                                    className="product-link"
+                                >
+
                                 <div className="product-img">
                                     <img src={item.image} alt={`${item.brand} ${item.name}`} />
                                 </div>
@@ -65,6 +71,8 @@ function BrandPages() {
                                     <div className="stars">{item.feedback}</div>
                                     <span className="price">{item.price.toLocaleString()} ₽</span>
                                 </div>
+                                </Link>
+
                                 <button className="add-to-cart-btn">В корзину</button>
                             </div>
                         ))}

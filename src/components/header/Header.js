@@ -24,9 +24,9 @@ function Header() {
                         </div>
                     </Link>
 
-                    <div className="brandName">
+                    <Link to='/' className="brandName">
                         <p>YOU</p>
-                    </div>
+                    </Link>
 
 
                     {/* Три иконки вверху справа */}

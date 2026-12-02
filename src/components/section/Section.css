@@ -156,3 +156,31 @@
 .news:hover {
     background: #333333;
 }
+
+/* Растягиваем ссылку на всю ширину карточки */
+.product-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    width: 100%;
+}
+
+/* Фиксируем одинаковый размер серой рамки для всех флаконов */
+.image-parfumes {
+    width: 100%;
+    height: 280px; /* Единая высота для всех карточек */
+    background-color: #f6f6f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+/* Картинка внутри не обрезается и сохраняет свои пропорции */
+.image-parfumes img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

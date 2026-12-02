@@ -4,6 +4,9 @@ import './Section.css';
 //импортирую данные из JSON-объекта
 import parfumes from './parfumes.json';
 
+//для перехода при нажатии 
+import { Link } from 'react-router-dom';
+
 function Section() {
     //Получить данные из массива JSON из ключа parfumes
     const listOfParfumes = parfumes.parfumes;
@@ -18,9 +21,18 @@ function Section() {
                     {listOfParfumes.map((item, index) => (
                         <div key={index} className="product-card">
                             
+                            <Link
+                                to={`/product/${item.name.toLowerCase().replace(/[\s/]+/g, '-')}`}
+                                state={{ product: item }} 
+                                className="product-link"
+                            >
+
                             <div className="image-parfumes">
                                 <img src={item.image} alt={item.name} />          
                             </div>
+                            
+                            </Link>
+
 
                             <div className="information">
                                 <span className="brand">{item.brand}</span>

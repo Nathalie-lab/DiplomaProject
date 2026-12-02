@@ -48,6 +48,11 @@
     height: 16px;
 }
 
+.brandName {
+    text-decoration: none;
+    cursor: pointer;
+}
+
 .brandName p {
     font-family: 'Julius Sans One', sans-serif;
     font-weight: 400;

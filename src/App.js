@@ -14,7 +14,7 @@ import Section from './components/section/Section';
 import Sectiontwo from './components/sectiontwo/Sectiontwo';
 import BrandPages from './components/brandPages/BrandPages';
 
-
+import SinglePage from './components/singlePage/SinglePage';
 
 function App() {
   return (
@@ -35,6 +35,8 @@ function App() {
         <Route path="/map" element={<Map />} />
         <Route path="/search" element={<Search />} />
         <Route path="/profile" element={<Profile />} />
+
+        <Route path="/product/:parfumeName" element={<SinglePage />} />
       </Routes>
 
     </div>
