@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import data from '../section/parfumes.json';
 import './NewProducts.css';
 
-function NewProducts() {
+function NewProducts({ addToCart }) {
     // Разворачиваем копию массива, чтобы самые свежие поступления были сверху
     /* const newParfumes = [...data.parfumes].reverse(); */
 
@@ -44,7 +44,7 @@ function NewProducts() {
                                 </div>
                             </Link>
 
-                            <button className="shopCart">В корзину</button>
+                            <button className="shopCart" onClick={() => addToCart(item)}>В корзину</button>
 
                         </div>
                     ))}

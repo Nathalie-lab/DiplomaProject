@@ -1,3 +1,16 @@
 html {
   scroll-behavior: smooth;
 }
+
+.cart-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 15px 25px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 14px;
+    z-index: 9999;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}

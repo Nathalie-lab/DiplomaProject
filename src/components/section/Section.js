@@ -7,7 +7,7 @@ import parfumes from './parfumes.json';
 //для перехода при нажатии 
 import { Link } from 'react-router-dom';
 
-function Section() {
+function Section({ addToCart }) {
     //Получить данные из массива JSON из ключа parfumes
     /* const listOfParfumes = parfumes.parfumes; */
 
@@ -44,7 +44,7 @@ function Section() {
                                 <span className="price">{item.price.toLocaleString()} ₽</span>
                             </div>
 
-                            <button className="shopCart">В корзину</button>
+                            <button className="shopCart" onClick={() => addToCart(item)}>В корзину</button>
                         </div>
                     ))}
                 </div>

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import data from '../section/parfumes.json';
 
-function BrandPages() {
+function BrandPages({ addToCart }) {
     //Получить имя бренда из адресной строки
     const { brandName } = useParams();
 
@@ -31,7 +31,7 @@ function BrandPages() {
 
                 {/* Кнопка возврата на главную */}
                 <div className="back-link-container">
-                    <Link to="/" className="back-link">← Назад на главную</Link>
+                    <Link to={-1} className="back-link">← Назад к брендам</Link>
                 </div>
 
                 {/* Заголовок страницы с именем текущего бренда */}
@@ -73,7 +73,7 @@ function BrandPages() {
                                 </div>
                                 </Link>
 
-                                <button className="add-to-cart-btn">В корзину</button>
+                                <button className="shopCart" onClick={() => addToCart(item)}>В корзину</button>
                             </div>
                         ))}
                     </div>

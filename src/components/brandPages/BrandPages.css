@@ -1,144 +1,204 @@
 .brand-page {
     width: 100%;
     background: #ffffff;
-    padding-top: 180px; 
-    padding-bottom: 80px;
+    padding-top: 180px;
+    padding-bottom: 100px;
     display: flex;
     justify-content: center;
     box-sizing: border-box;
+    font-family: 'Raleway', sans-serif;
 }
 
 .brand-page .wrap {
     width: 100%;
     max-width: 1440px;
     padding: 0 40px;
-    display: flex;
-    flex-direction: column;
     box-sizing: border-box;
 }
 
-/* Кнопка Назад */
+/* ========================= НАЗАД К БРЕНДАМ ========================= */
 .back-link-container {
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .back-link {
-    font-family: sans-serif;
-    font-size: 14px;
+    font-size: 16px;
     color: #000000;
     text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border 0.2s ease;
+    transition: opacity 0.2s ease;
 }
 
 .back-link:hover {
-    border-bottom: 1px solid #000000;
+    opacity: 0.6;
+    text-decoration: underline;
 }
 
-/* Заголовок бренда */
+/* ========================= ЗАГОЛОВОК БРЕНДА ======================== */
 .brand-page-title {
-    font-family: 'Raleway', sans-serif;
-    font-weight: 500;
-    font-size: 36px;
-    color: #000000;
+    font-size: 38px;
+    font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    margin: 0 0 40px 0;
+    letter-spacing: 1px;
+    color: #000000;
+    margin: 0 0 35px 0;
 }
 
-/* СТРОКА ПОИСКА */
+/* ========================= СТРОКА ПОИСКА ============================ */
 .search-container {
     position: relative;
     width: 100%;
-    max-width: 500px; 
+    max-width: 480px;
     margin-bottom: 50px;
 }
 
 .brand-search-input {
     width: 100%;
-    padding: 12px 40px 12px 15px;
-    font-family: sans-serif;
-    font-size: 15px;
-    border: 1px solid #eaeaea;
-    border-bottom: 2px solid #000000;
+    padding: 12px 35px 12px 0;
+    font-family: 'Raleway', sans-serif;
+    font-size: 16px;
+    color: #000000;
+    border: none;
+    border-bottom: 1px solid #000000;
     outline: none;
+    background: transparent;
     box-sizing: border-box;
-    transition: border-color 0.2s;
 }
 
-.brand-search-input:focus {
-    border-color: #999999;
+.brand-search-input::placeholder {
+    color: #999999;
+    font-weight: 300;
 }
 
 .clear-search-btn {
     position: absolute;
-    right: 15px;
+    right: 0;
     top: 50%;
     transform: translateY(-50%);
     background: none;
     border: none;
-    cursor: pointer;
-    font-size: 14px;
-    color: #999999;
-}
-
-/* Сообщение об пустом результате */
-.no-products-message {
-    padding: 60px 0;
-    text-align: center;
-    font-family: sans-serif;
-    color: #666666;
     font-size: 16px;
+    color: #777777;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s ease;
 }
 
-
-
-.product-link {
-    text-decoration: none;
-    color: inherit;
-    display: block;
+.clear-search-btn:hover {
+    color: #000000;
 }
 
+/* ========================= СЕТКА ТОВАРОВ БРЕНДА ==================== */
 .products-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
-    margin-top: 40px;
+    column-gap: 30px;
+    row-gap: 50px;
+    width: 100%;
 }
 
-/* Ограничиваем размер рамки под картинку */
+.brand-page .product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.brand-page .product-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    width: 100%;
+}
+
+/* Рамка под картинку флакона */
 .product-img {
     width: 100%;
-    height: 280px;
-    background-color: #f9f9f9;
+    height: 300px;
+    background-color: #f6f6f6;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 25px;
     box-sizing: border-box;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
 .product-img img {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    transition: transform 0.3s ease;
 }
 
-/* Выстраиваем бренд, название и цену столбиком */
+.brand-page .product-card:hover .product-img img {
+    transform: scale(1.04);
+}
+
+/* Информация о товаре */
 .product-info {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    margin-bottom: 18px;
 }
 
 .product-info .brand {
+    font-size: 18px;
     font-weight: 500;
-    font-size: 16px;
     text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #000000;
 }
 
 .product-info .name {
-    font-size: 15px;
-    color: #333333;
+    font-size: 17px;
+    font-weight: 300;
+    text-transform: uppercase;
+    color: #000000;
+}
+
+.product-info .stars {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #000000;
+    margin: 2px 0;
+}
+
+.product-info .price {
+    font-size: 17px;
+    font-weight: 500;
+    color: #000000;
+    margin-top: 2px;
+}
+
+/* Кнопка «В корзину» */
+.brand-page .shopCart {
+    margin-top: auto;
+    padding: 10px 26px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    font-family: 'Raleway', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.brand-page .shopCart:hover {
+    background-color: #333333;
+}
+
+/* ========================= ЕСЛИ НИЧЕГО НЕ НАЙДЕНО ================== */
+.no-products-message {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.no-products-message p {
+    font-size: 18px;
+    color: #777777;
+    margin: 0;
 }

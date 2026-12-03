@@ -10,7 +10,7 @@ import iconThree from './iconThree.png';
 //хук для перехода при нажатии на ссылку
 import { Link } from 'react-router-dom';
 
-function Header() {
+function Header({ count }) {
     return (
         <div className="header">
             <div className="wrap">
@@ -38,7 +38,10 @@ function Header() {
                         {/* Иконка человечка для профиля */}
                         <Link to="/profile"><img src={iconTwo} alt="Профиль" /></Link>
                         {/* Иконка корзинки для покупок */}
-                        <a href="#"><img src={iconThree} alt="Корзина" /></a>
+                        <Link to="/cart" className='cart-link'>
+                            <img src={iconThree} alt="Корзина" />
+                            {count > 0 && <span className="cart-count">{count}</span>}
+                        </Link>
                     </div>
                 </div>
 

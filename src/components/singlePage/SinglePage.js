@@ -12,7 +12,7 @@ import { Link, useParams } from 'react-router-dom';
 //получить JSON файл 
 import data from '../section/parfumes.json';
 
-function SinglePage() {
+function SinglePage({ addToCart }) {
 
     //с помощью хука беру название духов из адресной строки
     const { parfumeName } = useParams();
@@ -97,7 +97,7 @@ function SinglePage() {
                             <p>{singleProduct.description}</p>
                         </div>
 
-                        <button className="single-buy-btn">В корзину</button>
+                        <button className="single-buy-btn" onClick={() => addToCart(singleProduct)}>В корзину</button>
                     </div>
 
                 </div>

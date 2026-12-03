@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import data from '../section/parfumes.json';
 import './Catalog.css';
 
-function Catalog() {
+function Catalog({ addToCart }) {
     // 1. Делаем копию массива и сортируем духи по алфавиту (по бренду)
     const sortedParfumes = [...data.parfumes].sort((a, b) => 
         a.brand.localeCompare(b.brand)
@@ -47,7 +47,7 @@ function Catalog() {
                             </Link>
 
                             {/* Кнопка покупки */}
-                            <button className="shopCart">В корзину</button>
+                            <button className="shopCart" onClick={() => addToCart(item)}>В корзину</button>
 
                         </div>
                     ))}
