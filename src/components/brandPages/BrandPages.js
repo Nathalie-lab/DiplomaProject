@@ -57,7 +57,7 @@ function BrandPages() {
                         {filteredParfumes.map((item, index) => (
                             <div key={index} className="product-card">
                                 <Link
-                                    to={`/product/${item.name.toLowerCase().replace(/[\s/]+/g, '-')}`}
+                                    to={`/product/${`${item.brand}-${item.name}`.toLowerCase().replace(/[\s/]+/g, '-')}`}
                                     state={{ product: item }}
                                     className="product-link"
                                 >

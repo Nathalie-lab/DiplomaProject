@@ -5,11 +5,12 @@ import './Main.css';
 import parfume from './parfume.png';
 import parfume2 from './parfume2.png';
 
+//хуки для хранения и обновления компонента, и синхронизация после отрисовки
 import { useState, useEffect } from 'react';
 
 function Main() {
 
-//Отсюда из массива возьму обе фотографии для переключения фоток в баннере и разного текст на этих фото
+//Отсюда из массива возьму обе фотографии для переключения фоток в баннере и разного текста на этих фото
     const photos = [
         {
             id: 1,
@@ -47,15 +48,15 @@ function Main() {
 
                 {photos.map((photo) => (
                     <div className="photoSlide" key={photo.id} style={{ backgroundImage: `url(${photo.image})`}}>
-                        <div className="wrap">
 
+                        <div className="wrap">
                             {/* Текст на фотографиях */}
                             <div className="main-content" style={{color: photo.color}}>
                                 <h1>{photo.title}</h1>
                                 <p>{photo.subtitle}</p>
                             </div>
-
                         </div>
+                        
                     </div>
                 ))}
                 

@@ -19,7 +19,7 @@ function SinglePage() {
 
     //ищу в JSON конкретное название духов, котрое совпадает с названием из адреса
     const singleProduct = data.parfumes.find(
-        (item) => item.name.toLowerCase().replace(/[\s/]+/g, '-') === parfumeName
+        (item) => `${item.brand}-${item.name}`.toLowerCase().replace(/[\s/]+/g, '-') === parfumeName
     );
 
     //если такого товара нет в наличии
@@ -40,7 +40,7 @@ function SinglePage() {
 
                 {/* Кнопка возврата */}
                 <div className="back-page">
-                    <Link to="/" className="back-title">← Назад в каталог</Link>
+                    <Link to={-1} className="back-title">← Назад в каталог</Link>
                 </div>
 
                 {/* Двухколоночная сетка товара */}

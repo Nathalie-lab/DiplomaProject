@@ -42,7 +42,7 @@
     width: 100%;
 } */
 
-.products {
+.section .products {
     display: flex;
     flex-wrap: wrap; /* Разрешаем перенос карточек на новые строки */
     justify-content: center; /* ЦЕНТРИРУЕТ карточки, если их меньше 4 в ряду! */
@@ -52,17 +52,16 @@
 }
 
 
-.product-card {
+.section .product-card {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    /* Вычисляем ширину так, чтобы в один ряд помещалось ровно 4 карточки с учетом gap (отступов) */
-    width: calc((100% - (30px * 3)) / 4); 
-    min-width: 250px; /* Минимальная ширина карточки, чтобы сетка не ломалась на мелких экранах */
-    box-sizing: border-box;
+    height: auto;
+    width: calc(25% - 22.5px); /* Ровно 4 карточки в ряд с учетом gap: 30px */
+    
 }
 
-.image-parfumes {
+/* .section .image-parfumes {
     width: 100%;
     height: 220px;
     display: flex;
@@ -73,15 +72,15 @@
     border-radius: 4px;
     padding: 15px;
     box-sizing: border-box;
-}
+} */
 
-.image-parfumes img {
+/* .section .image-parfumes img {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-}
+} */
 
-.information {
+.section .information {
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -89,7 +88,7 @@
     font-family: sans-serif;
 }
 
-.information .brand {
+.section .information .brand {
     font-weight: 500;
     font-size: 22px;
     text-transform: uppercase;
@@ -98,7 +97,7 @@
     font-family: 'Raleway', sans-serif;
 }
 
-.information .name {
+.section .information .name {
     font-family: 'Raleway', sans-serif;
     font-weight: 300;
     font-size: 20px;
@@ -106,14 +105,14 @@
     text-transform: uppercase;
 }
 
-.information .stars {
+.section .information .stars {
     color: #000000;
     font-size: 12px;
     letter-spacing: 2px;
     margin: 2px 0;
 }
 
-.information .price {
+.section .information .price {
     font-family: 'Raleway', sans-serif;
     font-weight: 500;
     font-size: 16px;
@@ -121,28 +120,29 @@
     margin-bottom: 10px;
 }
 
-.shopCart {
-    background: #000000;
+.section .shopCart {
+    margin-top: auto; 
+    padding: 10px 26px;
+    background-color: #000000;
+    color: #ffffff;
     border: none;
-    padding: 8px 18px;
     font-family: 'Raleway', sans-serif;
-    font-weight: 500;
-    font-size: 12px;
-    color: #FFFFFF;
+    font-size: 14px;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-.shopCart:hover {
+.section .shopCart:hover {
     background: #333333;
 }
 
-.buttonForNews {
+.section .buttonForNews {
     display: flex;
     justify-content: center;
     width: 100%;
 }
 
-.news {
+.section .news {
     background: #000000;
     color: #ffffff;
     border: none;
@@ -151,22 +151,24 @@
     font-family: 'Raleway', sans-serif;
     font-weight: 500;
     font-size: 20px;
+    text-decoration: none;
 }
 
-.news:hover {
+.section .news:hover {
     background: #333333;
 }
 
 /* Растягиваем ссылку на всю ширину карточки */
-.product-link {
+.section .product-link {
     text-decoration: none;
     color: inherit;
     display: block;
+    flex-grow: 1;
     width: 100%;
 }
 
 /* Фиксируем одинаковый размер серой рамки для всех флаконов */
-.image-parfumes {
+.section .image-parfumes {
     width: 100%;
     height: 280px; /* Единая высота для всех карточек */
     background-color: #f6f6f6;
@@ -179,7 +181,7 @@
 }
 
 /* Картинка внутри не обрезается и сохраняет свои пропорции */
-.image-parfumes img {
+.section .image-parfumes img {
     width: 100%;
     height: 100%;
     object-fit: contain;

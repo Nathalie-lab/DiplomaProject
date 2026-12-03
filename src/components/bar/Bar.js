@@ -1,5 +1,10 @@
+//импорт стилей для слайдера
 import './Bar.css';
+
+//сохранение и изменение состояния при прокрутке
 import { useState } from 'react';
+
+//хук при нажатии для перехода
 import { Link } from 'react-router-dom';
 
 /* импорт логотипов */
@@ -7,7 +12,7 @@ import tomFord from '../bar/logos/tomFord.png';
 import gucci from '../bar/logos/gucci.svg';
 import nars from '../bar/logos/nars.png';
 import paco from '../bar/logos/paco.png';
-import moschino from '../bar/logos/moschino.png';
+import moschino from '../bar/logos/moschino.svg';
 import dior from '../bar/logos/dior.svg';
 import chanel from '../bar/logos/chanel.svg';
 import versace from '../bar/logos/versace.svg';
@@ -21,7 +26,7 @@ import rightArrow from '../bar/logos/rightArrow.png';
 
 function Bar() {
 
-    //Массив брендов через useState
+    //Массив брендов через useState // можно добавить еще логотипы, НО нужны их картинки
     const [brands, setBrands] = useState([
         { id: 1, name: 'Lacoste', img: lacoste },
         { id: 2, name: 'Gucci', img: gucci },
@@ -62,21 +67,20 @@ function Bar() {
             <div className="wrap">
 
                 {/* стрелка назад */}
-                <button className="leftbtn" onClick={() => scrolling('left')}><img src={leftArrow} alt="Назад"/></button>
+                <button className="leftbtn" onClick={() => scrolling('left')}><img src={leftArrow} alt="Назад" /></button>
 
                 <div className="brandLine">
                     {brands.map((brand) => (
-                        
-            <div key={brand.id} className="brendItem">
-                <Link to={`/brand/${brand.name.toLowerCase().replace(' ', '-')}`}>
-                    <img src={brand.img} alt={brand.name} />
-                </Link>
-            </div>
+                        <div key={brand.id} className="brendItem">
+                            <Link to={`/brand/${brand.name.toLowerCase().replace(' ', '-')}`}>
+                                <img src={brand.img} alt={brand.name} />
+                            </Link>
+                        </div>
                     ))}
                 </div>
 
                 {/* Стрелка вправо */}
-                <button className="rightbtn" onClick={() => scrolling('right')}><img src={rightArrow} alt="Вперед"/></button>
+                <button className="rightbtn" onClick={() => scrolling('right')}><img src={rightArrow} alt="Вперед" /></button>
 
             </div>
         </div>

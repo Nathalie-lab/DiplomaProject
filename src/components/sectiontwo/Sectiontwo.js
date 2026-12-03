@@ -9,6 +9,8 @@ import arrows from './arrows.png';
 
 import { useState } from 'react';
 
+import { Link } from "react-router-dom";
+
 function Sectiontwo() {
     //сюда свой JSON файл для работы сохраняю
     const listOfAds= adsData.ads;
@@ -37,7 +39,7 @@ function Sectiontwo() {
     }
 
     return (
-        <div className="section-two">
+        <div className="section-two" id="offers">
             <div className="wrap">
 
 
@@ -81,7 +83,9 @@ function Sectiontwo() {
 
 
                 <div className="more-btn-container">
-                    <button className="more-btn">Больше <br />предложений</button>
+                    <Link to="/offers" className="more-btn" /* style={{ textDecoration: 'none', display: 'inline-block' }} */>
+                        Больше <br />предложений
+                    </Link>
                 </div>
 
             </div>

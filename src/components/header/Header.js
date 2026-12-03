@@ -7,6 +7,7 @@ import iconOne from './iconOne.png';
 import iconTwo from './iconTwo.png';
 import iconThree from './iconThree.png';
 
+//хук для перехода при нажатии на ссылку
 import { Link } from 'react-router-dom';
 
 function Header() {
@@ -17,6 +18,7 @@ function Header() {
                 {/* Верхняя строка меню */}
                 <div className="menuUp">
 
+                    {/* Иконка КАРТА */}
                     <Link to='/map'>
                         <div className="map">
                             <img src={map} alt="Иконка локации" />
@@ -24,10 +26,10 @@ function Header() {
                         </div>
                     </Link>
 
+                    {/* Логотип YOU */}
                     <Link to='/' className="brandName">
                         <p>YOU</p>
                     </Link>
-
 
                     {/* Три иконки вверху справа */}
                     <div className="signs">
@@ -40,14 +42,13 @@ function Header() {
                     </div>
                 </div>
 
-
                 {/* Нижняя строка */}
                 <nav className="menuDown">
-                    <a href="#">каталог</a>
-                    <a href="#">бренды</a>
-                    <a href="#">акции</a>
-                    <a href="#">магазины</a>
-                    <a href="#">новинки</a>
+                    <Link to="/catalog">каталог</Link>
+                    <Link to="/search">бренды</Link>
+                    <Link to="/offers">акции</Link>
+                    <Link to="/map">магазины</Link>
+                    <Link to="/new-products">новинки</Link>
                 </nav>
 
             </div>

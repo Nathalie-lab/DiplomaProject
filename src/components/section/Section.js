@@ -9,28 +9,30 @@ import { Link } from 'react-router-dom';
 
 function Section() {
     //Получить данные из массива JSON из ключа parfumes
-    const listOfParfumes = parfumes.parfumes;
+    /* const listOfParfumes = parfumes.parfumes; */
+
+    const listOfParfumes = parfumes.parfumes.filter((item) => item.isNew);
 
     return (
-        <div className="section">
+        <div className="section" id="new-products">
             <div className="wrap">
-                
+
                 <h2 className="section-title">Новинки</h2>
 
                 <div className="products">
                     {listOfParfumes.map((item, index) => (
                         <div key={index} className="product-card">
-                            
+
                             <Link
-                                to={`/product/${item.name.toLowerCase().replace(/[\s/]+/g, '-')}`}
-                                state={{ product: item }} 
+                                to={`/product/${`${item.brand}-${item.name}`.toLowerCase().replace(/[\s/]+/g, '-')}`}
+                                state={{ product: item }}
                                 className="product-link"
                             >
 
-                            <div className="image-parfumes">
-                                <img src={item.image} alt={item.name} />          
-                            </div>
-                            
+                                <div className="image-parfumes">
+                                    <img src={item.image} alt={item.name} />
+                                </div>
+
                             </Link>
 
 
@@ -48,7 +50,9 @@ function Section() {
                 </div>
 
                 <div className="buttonForNews">
-                    <button className="news">Еще больше новинок</button>
+                    <Link to="/new-products" className="news">
+                        Еще больше новинок
+                    </Link>
                 </div>
 
             </div>
