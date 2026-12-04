@@ -1,53 +1,61 @@
+//для перехода по страничкам
 import { Link } from 'react-router-dom';
-// Импортируем ваш общий JSON со всеми духами (проверьте путь до файла)
+
+//импортируем общий JSON со всеми духами
 import data from '../section/parfumes.json';
+
+//импортирую стили для каталога
 import './Catalog.css';
 
+//через пропсы передела функцию для добавления в корзину товара
 function Catalog({ addToCart }) {
-    // 1. Делаем копию массива и сортируем духи по алфавиту (по бренду)
-    const sortedParfumes = [...data.parfumes].sort((a, b) => 
-        a.brand.localeCompare(b.brand)
+    // всю копию массива со списками духов из JSON сортируем по алфавиту по имени бренда
+    //.localeCompare - сравнивает два соседних товара и сравнивает названия
+    const sortedParfumes = [...data.parfumes].sort((prev, next) => 
+        prev.brand.localeCompare(next.brand)
     );
-
+    
     return (
         <div className="catalog-page">
             <div className="wrap">
 
-                {/* Кнопка возврата на главную */}
+                {/* Кнопка возврата на главную страницу */}
                 <div className="back-page">
                     <Link to="/" className="back-title">← Назад на главную</Link>
                 </div>
 
-                {/* Заголовок страницы со счетчиком */}
+                {/* Заголовок страницы*/}
                 <h1 className="catalog-page-title">
                     Каталог <span className="catalog-counter">({sortedParfumes.length})</span>
                 </h1>
 
-                {/* Сетка карточек в формате как на вашей картинке */}
-                <div className="catalog-grid">
-                    {sortedParfumes.map((item, index) => (
+                {/* Карточки товара по 4 карточки */}
+                <div className="catalog-list">
+
+                    {/* берется каждый продукт и для него делается карточка*/}
+                    {sortedParfumes.map((product, index) => (
                         <div key={index} className="product-card">
                             
-                            {/* Ссылка на большую страницу товара (с защитой от слэша в L/12) */}
-                            <Link 
-                                to={`/product/${`${item.brand}-${item.name}`.toLowerCase().replace(/[\s/]+/g, '-')}`} 
-                                className="product-link"
-                            >
-                                <div className="image-parfumes">
-                                    <img src={item.image} alt={`${item.brand} ${item.name}`} />
+                            {/* Ссылка на развернутую страницу с каждым парфюмом */}
+                            {/* название бренда и название духов склеиваются через "-", затем все переводится в маленькие буквы, все пробелы \s и косые черты / заменить на "-", что косая черта не ломала адрес сайта*/}
+                            <Link to={`/product/${`${product.brand}-${product.name}`.toLowerCase().replace(/[\s/]+/g, '-')}`} className="product-link">
+
+                                <div className="image-parfume">
+                                    <img src={product.image} alt={`${product.brand} ${product.name}`} />
                                 </div>
 
-                                <div className="information">
-                                    <span className="brand">{item.brand}</span>
-                                    <span className="name">{item.name}</span>
-                                    <span className="volume">{item.volume} ml</span>
-                                    <div className="stars">{item.feedback}</div>
-                                    <span className="price">{item.price.toLocaleString()} ₽</span>
+                                <div className="parfume-information">
+                                    <span className="brand">{product.brand}</span>
+                                    <span className="name">{product.name}</span>
+                                    <span className="volume">{product.volume} ml</span>
+                                    <div className="stars">{product.feedback}</div>
+                                    <span className="price">{product.price.toLocaleString()} ₽</span>
                                 </div>
+
                             </Link>
 
-                            {/* Кнопка покупки */}
-                            <button className="shopCart" onClick={() => addToCart(item)}>В корзину</button>
+                            {/* Кнопка В КОРЗИНУ */}
+                            <button className="shopCart" onClick={() => addToCart(product)}>В корзину</button>
 
                         </div>
                     ))}
